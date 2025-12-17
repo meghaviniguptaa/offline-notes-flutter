@@ -1,16 +1,38 @@
-# flutter_application_1
+# Offline-First Notes App (Flutter)
 
-A new Flutter project.
+This project is a Flutter-based offline-first notes application built as part of a technical recruitment task.
 
-## Getting Started
+## 🔑 Features
+- Email/Password Authentication (Firebase Auth)
+- Create, view, and delete notes
+- Offline-first architecture using local storage
+- Cloud sync when internet is available
+- Clean separation of UI and data layers
 
-This project is a starting point for a Flutter application.
+## 🧠 Offline-First Architecture
+Notes are always saved locally first using Hive.  
+Each note has a sync flag (`isSynced`) that indicates whether it has been uploaded to the cloud.
 
-A few resources to get you started if this is your first Flutter project:
+When connectivity is available, unsynced notes are uploaded to Firebase Firestore.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+This ensures:
+- Full offline usability
+- No data loss
+- Smooth sync without blocking the UI
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 🏗 Project Structure
+lib/
+├── models/ # Data models
+├── services/ # Auth, local storage, sync logic
+├── screens/ # UI screens
+└── main.dart # App entry point
+
+## 🚀 Platforms
+The application is designed as a mobile-first Flutter app.  
+Due to platform limitations of offline databases on web, the project focuses on mobile/desktop architecture.
+
+## 🧪 Testing
+The app logic was tested locally. The focus of the project is on architecture and offline data handling rather than platform-specific tooling.
+
+## 📌 Notes
+This repository focuses on demonstrating offline-first design and clean Flutter architecture. UI styling and advanced error handling were kept minimal for clarity.
